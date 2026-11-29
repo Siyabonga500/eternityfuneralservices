@@ -19,99 +19,99 @@
             line-height: 1.6;
         }
         
-        /* Header & Navigation */
-        .main-header {
-            background: linear-gradient(to right, #2c3e50, #4a6491);
-            color: white;
-            padding: 0 20px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 0;
-        }
-        
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        
-        .logo-icon {
-            width: 60px;
-            height: 50px;
-            
-            border: 2px solid rgba(255, 255, 255, 0.2);
-        }
-        
-        .logo-text h1 {
-            font-size: 1.4rem;
-            color: white;
-            margin: 0;
-        }
-        
-        .logo-text p {
-            font-size: 0.85rem;
-            opacity: 0.9;
-            margin: 0;
-        }
-        
-        /* Navigation */
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 25px;
-        }
-        
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            padding: 8px 0;
-            position: relative;
-            transition: color 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        nav ul li a:hover {
-            color: #ffd700;
-        }
-        
-        nav ul li a:after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            background-color: #ffd700;
-            left: 0;
-            bottom: 0;
-            transition: width 0.3s;
-        }
-        
-        nav ul li a:hover:after {
-            width: 100%;
-        }
-        
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 24px;
-            color: white;
-            cursor: pointer;
-            padding: 5px;
-        }
-        
+      /* Header & Navigation */
+.main-header {
+    background: #ffffff;
+    color: #000000;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-icon {
+    width: 60px;
+    height: 50px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.logo-text h1 {
+    font-size: 1.4rem;
+    color: #000000;
+    margin: 0;
+}
+
+.logo-text p {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    margin: 0;
+    color: #000000;
+}
+
+/* Navigation */
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: #000000;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav ul li a:hover {
+    color: #4a6491;
+}
+
+nav ul li a:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #4a6491;
+    left: 0;
+    bottom: 0;
+    transition: width 0.3s;
+}
+
+nav ul li a:hover:after {
+    width: 100%;
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #000000;
+    cursor: pointer;
+    padding: 5px;
+}
         /* Main Content */
         .container {
             max-width: 1000px;
@@ -379,27 +379,27 @@
 </head>
 <body>
     <!-- Main Header with Navigation -->
-    <header class="main-header">
-        <div class="header-container">
-            <div class="logo-container">
-                <img src="Images/Logo.jpg" alt="Eternity Funeral Services Logo" class="logo-icon">
-                <div class="logo-text">
-                    <h1>Eternity Funeral Services</h1>
-                  
-                </div>
+   <!-- Main Header with Navigation -->
+<header class="main-header">
+    <div class="header-container">
+        <div class="logo-container">
+            <img src="Images/Logo.jpg" alt="Eternity Funeral Services Logo" class="logo-icon">
+            <div class="logo-text">
+                <h1>Eternity Funeral Services</h1>
             </div>
-
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fas fa-bars"></i>
-            </button>
-            
-            <nav id="mainNav">
-                <ul>
-                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
-                </ul>
-            </nav>
         </div>
-    </header>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="mainNav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
 
     <!-- Main Content -->
     <div class="container">
