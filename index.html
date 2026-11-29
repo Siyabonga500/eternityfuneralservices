@@ -135,6 +135,11 @@
         .logo-icon {
             color: var(--accent);
             font-size: 28px;
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            border-radius: 4px;
+            object-fit: contain;
         }
 
         .logo img {
@@ -194,21 +199,13 @@
 
         /* Hero Section */
         .hero {
-                background-image: url("Casket6.jpg");
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
-
-                color: white;
-                padding: 120px 20px;
-
-
-            /*background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1580338450485-4ecad8d45b72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-image: url("Casket6.jpg");
             background-size: cover;
             background-position: center;
-            color: white;*/
+            background-repeat: no-repeat;
+            color: white;
+            padding: 120px 20px;
             text-align: center;
-            /*padding: 180px 20px 100px;*/
             margin-top: 70px;
         }
 
@@ -532,6 +529,25 @@
             resize: vertical;
         }
 
+        .view-map-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 18px;
+            background-color: #dc3545;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        .view-map-link:hover {
+            background-color: #b02a37;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
         /* Footer */
         footer {
             background-color: var(--dark);
@@ -700,6 +716,11 @@
 
         .memorial {
             border-top-color: #f39c12;
+        }
+
+        /* Hidden class for filtering */
+        .equipment-item.hidden {
+            display: none;
         }
 
         /* Stats */
@@ -1101,13 +1122,6 @@
                 transform: none;
             }
         }
-                .logo-icon {
-            width: 30px;
-            height: 30px;
-            margin-right: 10px;
-            border-radius: 4px;
-            object-fit: contain; /* or 'cover' depending on your preference */
-        }
     </style>
 </head>
 <body>
@@ -1115,12 +1129,9 @@
     <header>
         <div class="header-container container">
             <div class="logo">
-                 <img src="Images/Logo.jpg" alt="Eternity Funeral Services Logo" class="logo-icon">
-
+                <img src="Images/Logo.jpg" alt="Eternity Funeral Services Logo" class="logo-icon">
                 <h1>Eternity Funeral Services</h1>
             </div>
-
-           
 
             <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
                 <i class="fas fa-bars"></i>
@@ -1133,7 +1144,6 @@
                     <li>
                         <a href="#plans">Plans</a>
                     </li>
-                  
                     <li>
                         <a href="#resources">Free Resources</a>
                     </li>
@@ -1494,14 +1504,14 @@
                 <button class="category-btn active" data-category="all">All Equipment</button>
                 <button class="category-btn" data-category="venue">Venue Setup</button>
                 <button class="category-btn" data-category="furniture">Furniture</button>
-                <button class="category-btn" data-category="kitchen">Kitchen & Dining</button>
+                <button class="category-btn" data-category="kitchen">Kitchen &amp; Dining</button>
                 <button class="category-btn" data-category="ceremony">Ceremony</button>
                 <button class="category-btn" data-category="logistics">Logistics</button>
                 <button class="category-btn" data-category="memorial">Memorial</button>
             </div>
 
             <!-- Equipment Grid -->
-            <div class="equipment-grid">
+            <div class="equipment-grid" id="equipmentGrid">
                 <!-- 1. Poles/Tent -->
                 <div class="equipment-item venue">
                     <div class="equipment-icon">
@@ -1535,7 +1545,7 @@
                         <i class="fas fa-bowl-food"></i>
                     </div>
                     <div class="equipment-name">3 Cooking Pots</div>
-                    <div class="equipment-category">Kitchen & Dining</div>
+                    <div class="equipment-category">Kitchen &amp; Dining</div>
                 </div>
 
                 <!-- 5. Gas Stove -->
@@ -1544,7 +1554,7 @@
                         <i class="fas fa-fire-burner"></i>
                     </div>
                     <div class="equipment-name">Gas Stove</div>
-                    <div class="equipment-category">Kitchen & Dining</div>
+                    <div class="equipment-category">Kitchen &amp; Dining</div>
                 </div>
 
                 <!-- 6. Gas Cylinder -->
@@ -1553,7 +1563,7 @@
                         <i class="fas fa-gas-pump"></i>
                     </div>
                     <div class="equipment-name">Gas Cylinder</div>
-                    <div class="equipment-category">Kitchen & Dining</div>
+                    <div class="equipment-category">Kitchen &amp; Dining</div>
                 </div>
 
                 <!-- 7. Plates -->
@@ -1562,7 +1572,7 @@
                         <i class="fas fa-plate-wheat"></i>
                     </div>
                     <div class="equipment-name">100 Plates</div>
-                    <div class="equipment-category">Kitchen & Dining</div>
+                    <div class="equipment-category">Kitchen &amp; Dining</div>
                 </div>
 
                 <!-- 8. Spoons -->
@@ -1571,7 +1581,7 @@
                         <i class="fas fa-utensil-spoon"></i>
                     </div>
                     <div class="equipment-name">100 Spoons</div>
-                    <div class="equipment-category">Kitchen & Dining</div>
+                    <div class="equipment-category">Kitchen &amp; Dining</div>
                 </div>
 
                 <!-- 9. Copies of Programmes -->
@@ -1683,7 +1693,7 @@
                     </div>
                     <div class="stat-item">
                         <div class="stat-number">5</div>
-                        <div>Kitchen & Dining Items</div>
+                        <div>Kitchen &amp; Dining Items</div>
                     </div>
                 </div>
             </div>
@@ -1813,16 +1823,19 @@
                             <div class="contact-icon">
                                 <i class="fas fa-map-marker-alt"></i>
                             </div>
-                           <div>                                
+                            <div>
                                 <h4>Office Address</h4>
                                 <p>
-                                    Suit 301, First Floor, 21 Robinson St, Port Shepstone, 4240                                  
-                                    <p>South Coast, KwaZulu Natal, South Africa &nbsp;&nbsp;|&nbsp;&nbsp; <a href="https://maps.app.goo.gl/6DJGruaC7D7L5cBW6"
+                                    Suit 301, First Floor, 21 Robinson St, Port Shepstone, 4240
+                                </p>
+                                <p>South Coast, KwaZulu Natal, South Africa &nbsp;&nbsp;|&nbsp;&nbsp;
+                                    <a href="https://maps.app.goo.gl/6DJGruaC7D7L5cBW6"
                                        target="_blank"
                                        rel="noopener noreferrer"
                                        class="view-map-link">
                                         <i class="fas fa-map-marker-alt"></i> View Map
-                                    </a></p>
+                                    </a>
+                                </p>
                             </div>
                         </div>
 
@@ -1838,50 +1851,10 @@
                         </div>
                     </div>
                 </div>
-
-               <!--   <div class="contact-form">
-                    <h3>Send us a Message</h3>
-                    <form action="https://formsubmit.co/siya61512@gmail.com amethod='POST'">
-
-                    </form>
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <label for="name">Full Name *</label>
-                            <input type="text" name="name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Email Address *</label>
-                            <input type="email" id="email" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <select id="subject">
-                                <option value="general">General Inquiry</option>
-                                <option value="quote">Request a Quote</option>
-                                <option value="claim">Claims Assistance</option>
-                                <option value="partnership">Partnership Inquiry</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Message *</label>
-                            <textarea id="message" required></textarea>
-                        </div>
-
-                        <button type="submit" class="btn">Send Message</button>
-                    </form>
-                </div>
-            </div> -->
-
+            </div>
         </div>
-    </section> 
+    </section>
+
     <!-- Footer -->
     <footer>
         <div class="container">
@@ -1931,7 +1904,7 @@
             mobileMenuBtn.innerHTML = mainNav.classList.contains('active')
                 ? '<i class="fas fa-times"></i>'
                 : '<i class="fas fa-bars"></i>';
-            
+
             // Prevent body scroll when menu is open on mobile
             document.body.style.overflow = mainNav.classList.contains('active') ? 'hidden' : '';
         });
@@ -1947,8 +1920,8 @@
 
         // Close menu when clicking outside on mobile
         document.addEventListener('click', (e) => {
-            if (window.innerWidth <= 768 && 
-                !e.target.closest('nav') && 
+            if (window.innerWidth <= 768 &&
+                !e.target.closest('nav') &&
                 !e.target.closest('.mobile-menu-btn') &&
                 mainNav.classList.contains('active')) {
                 mainNav.classList.remove('active');
@@ -1962,12 +1935,12 @@
             question.addEventListener('click', () => {
                 const item = question.parentElement;
                 const isActive = item.classList.contains('active');
-                
+
                 // Close all items
                 document.querySelectorAll('.faq-item').forEach(otherItem => {
                     otherItem.classList.remove('active');
                 });
-                
+
                 // Toggle current item if it wasn't active
                 if (!isActive) {
                     item.classList.add('active');
@@ -1987,45 +1960,13 @@
                 if (targetElement) {
                     const offset = 70; // Height of fixed header
                     const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
-                    
+
                     window.scrollTo({
                         top: targetPosition,
                         behavior: 'smooth'
                     });
                 }
             });
-        });
-
-        // Form submission
-        document.getElementById('contactForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-
-            // Get form values
-            const name = document.getElementById('name').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const subject = document.getElementById('subject').value;
-            const phone = document.getElementById('phone').value.trim();
-            const message = document.getElementById('message').value.trim();
-
-            // Basic validation
-            if (!name || !email || !message) {
-                alert('Please fill in all required fields.');
-                return;
-            }
-
-            // Email validation
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                alert('Please enter a valid email address.');
-                return;
-            }
-
-            // In a real implementation, you would send this data to a server
-            // For now, we'll show a success message
-            alert(`Thank you, ${name}! Your message has been sent successfully. We'll contact you at ${email} regarding your inquiry.`);
-
-            // Reset form
-            this.reset();
         });
 
         // Equipment filtering functionality
@@ -2046,42 +1987,24 @@
                     // Show/hide equipment items based on category
                     equipmentItems.forEach(item => {
                         if (category === 'all') {
-                            item.style.display = 'block';
-                            setTimeout(() => {
-                                item.style.opacity = '1';
-                            }, 10);
+                            item.classList.remove('hidden');
+                            item.style.opacity = '1';
                         } else {
-                            const itemCategory = item.classList[1];
+                            const itemCategory = item.classList[1]; // second class is the category
                             if (itemCategory === category) {
-                                item.style.display = 'block';
-                                setTimeout(() => {
-                                    item.style.opacity = '1';
-                                }, 10);
+                                item.classList.remove('hidden');
+                                item.style.opacity = '1';
                             } else {
+                                item.classList.add('hidden');
                                 item.style.opacity = '0';
-                                setTimeout(() => {
-                                    item.style.display = 'none';
-                                }, 300);
                             }
                         }
                     });
                 });
             });
 
-            // Handle login and terms links (in a real app, these would redirect to actual pages)
-            document.getElementById('loginLink').addEventListener('click', function(e) {
-                e.preventDefault();
-                alert('Login functionality would be implemented here. In a real application, this would redirect to a login page.');
-            });
-
-            document.getElementById('termsLink').addEventListener('click', function(e) {
-                e.preventDefault();
-                alert('Terms and conditions page would open here. In a real application, this would redirect to the terms page.');
-            });
-
             // Add touch events for mobile
             if ('ontouchstart' in window) {
-                // Add touch-specific styles or behaviors if needed
                 document.body.classList.add('touch-device');
             }
 
@@ -2108,5 +2031,3 @@
     </script>
 </body>
 </html>
-
-
